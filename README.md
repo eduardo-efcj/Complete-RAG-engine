@@ -2,6 +2,8 @@
 
 This repository contains a manual implementation of a Transformer Encoder and a Retrieval-Augmented Generation (RAG) pipeline.
 
+**Goal:** Better understand Large Language Models by rebuilding the core engine (Self-Attention, Positional Embeddings) and the retrieval system (Vector Database) purely from scratch using PyTorch and NumPy, without relying on high-level abstractions like `LangChain` or `nn.Transformer`.
+
 ## Features
 
 ### 1. Transformer Implementation (`model.py`)
@@ -28,3 +30,18 @@ This project uses [uv](https://github.com/astral-sh/uv) for fast dependency mana
 1. Run the RAG pipeline directly:
    ```bash
    uv run main.py
+
+## 📸 Demo
+![RAG Demo](image.png)
+> *The system retrieving context about a fictional project and generating an accurate answer via Llama 3.2.*
+
+## 📂 Project Structure
+```text
+scratch_rag_transformer/
+├── model.py            # The Brain: Manual implementation of Multi-Head Attention & Encoder
+├── vector_store.py     # The Memory: NumPy-based Vector DB using Cosine Similarity
+├── generator.py        # The Voice: Client for local LLM inference (Ollama)
+├── main.py             # The Pipeline: End-to-end RAG system entry point
+├── tests.py            # Verification: Unit tests for shapes and math logic
+├── requirements.txt    # Dependencies
+└── README.md           # Documentation
